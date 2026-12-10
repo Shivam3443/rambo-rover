@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabonKit Rambo Rover — Multipurpose Robot User Manual (37 Pages)</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            labon: {
+              navy: '#0f172a',
+              red: '#dc2626',
+              blue: '#2563eb',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- PDF.js CDN for Original PDF Mode -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* A4-like manual page card styling */
+    .manual-page {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 7.75rem;
+      overflow: hidden;
+    }
+
+    /* Syntax highlighting tokens for dark-slate (#0f172a) code blocks */
+    .tok-comment { color: #94a3b8; font-style: italic; }
+    .tok-preproc { color: #c084fc; font-weight: 500; }
+    .tok-string  { color: #34d399; }
+    .tok-keyword { color: #60a5fa; font-weight: 600; }
+    .tok-type    { color: #38bdf8; font-weight: 500; }
+    .tok-number  { color: #fbbf24; }
+
+    /* Zoomable diagram container */
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Clean print styling */
+    @media print {
+      header, #back-to-top-btn, #codes-drawer, #lightbox-modal, #toast, .no-print {
+        display: none !important;
+      }
+      body { background: #ffffff !important; }
+      .manual-page {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        break-after: page;
+        page-break-after: always;
+        margin-bottom: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-2.5">
+      <!-- Top Row: Brand + Mode Toggle + Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <a href="#page-1" class="flex items-center gap-2.5 min-w-0 group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 text-white font-black text-sm shrink-0 shadow-sm group-hover:bg-blue-600 transition">
+            LK
+          </span>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">
+              LabonKit Rambo Rover Manual
+            </h1>
+            <p class="text-[11px] text-slate-500 truncate">
+              37-Page Complete User Manual &amp; Arduino Codes
+            </p>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Dual Mode Toggle (Hidden unless ./manual.pdf is found or local PDF opened) -->
+          <div id="mode-toggle-wrap" class="hidden items-center rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button type="button" id="btn-mode-pdf"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm">
+              Original PDF
+            </button>
+            <button type="button" id="btn-mode-html"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+              HTML &amp; Code
+            </button>
+          </div>
+
+          <!-- Open Local PDF Button -->
+          <button type="button" id="open-local-pdf-btn" title="Preview your local PDF file using PDF.js"
+            class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition shrink-0">
+            Open Local PDF
+          </button>
+          <input type="file" id="local-pdf-input" accept="application/pdf" class="hidden" />
+
+          <!-- Quick Copy Codes Drawer Button -->
+          <button type="button" id="open-codes-drawer-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+            Copy Codes
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Scrollable Quick-Jump Pills -->
+      <nav id="quick-jump-nav" aria-label="Manual sections" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <a href="#page-1" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-900 text-white">Cover (P1)</a>
+        <a href="#page-2" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">TOC (P2)</a>
+        <a href="#page-3" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">Specs &amp; Pinout (P3–4)</a>
+        <a href="#page-5" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">Arduino Setup (P5–11)</a>
+        <a href="#page-12" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">Assembly (P12–15)</a>
+        <a href="#page-16" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">P1: Bluetooth (P16–21)</a>
+        <a href="#page-22" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">P2: Path Finder (P22–25)</a>
+        <a href="#page-26" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">P3: Fire Detector (P26–30)</a>
+        <a href="#page-31" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">P4: Beam Follower (P31–36)</a>
+        <a href="#page-37" class="jump-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">All Codes (P37)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ORIGINAL PDF VIEW (PDF.js) ==================== -->
+  <section id="pdf-view-container" class="hidden max-w-4xl mx-auto px-3 sm:px-5 py-5 pb-20 space-y-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-sm font-bold text-slate-900">Original PDF Viewer</div>
+        <div id="pdf-status-text" class="text-xs text-slate-500">Loading PDF pages...</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="pdf-zoom-out" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">&minus;</button>
+        <span id="pdf-zoom-label" class="text-xs font-mono font-semibold text-slate-600 min-w-[3.2rem] text-center">100%</span>
+        <button type="button" id="pdf-zoom-in" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">&plus;</button>
+      </div>
+    </div>
+    <div id="pdf-pages-host" class="space-y-4"></div>
+  </section>
+
+  <!-- ==================== FULL 37-PAGE HTML MANUAL VIEW ==================== -->
+  <main id="html-manual-container" class="max-w-4xl mx-auto px-3 sm:px-5 py-5 pb-24 space-y-6">
+
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <article id="page-1" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-900 text-white text-xs font-semibold">
+        <span>LabonKit — Multipurpose Robot</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono">Page 1 of 37</span>
+      </div>
+      <div class="p-6 sm:p-10 text-center space-y-6">
+        <!-- Colorful LabonKit Logo Header -->
+        <div class="inline-flex flex-col items-center">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="w-8 h-2 rounded-full bg-cyan-400"></span>
+            <span class="w-10 h-2 rounded-full bg-purple-500"></span>
+            <span class="w-14 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[10px] border-b-red-600"></span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">LabonKit</h2>
+          <div class="mt-2 flex items-center gap-3 text-xs sm:text-sm font-extrabold tracking-[0.22em] text-slate-600 uppercase">
+            <span class="w-8 h-0.5 bg-amber-400"></span>
+            <span>Multipurpose Robot</span>
+            <span class="w-8 h-0.5 bg-amber-400"></span>
+          </div>
+        </div>
+
+        <!-- Kit Flat-Lay SVG Diagram -->
+        <div id="svg-cover-kit" class="diagram-box rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Page 1 — LabonKit Multipurpose Robot Kit Contents"></div>
+
+        <!-- 4 Bottom Feature Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50 border border-blue-100 text-left">
+            <span class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">&#9881;</span>
+            <span class="text-xs font-bold text-slate-800 leading-tight">Durable<br/>Material</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-pink-50 border border-pink-100 text-left">
+            <span class="w-9 h-9 rounded-full bg-pink-600 text-white flex items-center justify-center font-bold text-sm shrink-0">&#128295;</span>
+            <span class="text-xs font-bold text-slate-800 leading-tight">Easy<br/>Assembly</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-100 text-left">
+            <span class="w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm shrink-0">&#128737;</span>
+            <span class="text-xs font-bold text-slate-800 leading-tight">Strong<br/>&amp; Stable</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-cyan-50 border border-cyan-100 text-left">
+            <span class="w-9 h-9 rounded-full bg-cyan-600 text-white flex items-center justify-center font-bold text-sm shrink-0">&#10003;</span>
+            <span class="text-xs font-bold text-slate-800 leading-tight">Perfect for<br/>DIY Projects</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 2: TABLE OF CONTENTS ==================== -->
+    <article id="page-2" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — USER MANUAL</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 2 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 grid md:grid-cols-5 gap-6 items-start">
+        <div class="md:col-span-2 space-y-4">
+          <div class="inline-block px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-extrabold tracking-wider uppercase">
+            User Manual
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">Table of Contents</h2>
+          <p class="text-xs text-slate-500">Tap any section below to jump directly to that page.</p>
+          <div id="svg-toc-rover" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Assembled Rambo Rover"></div>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <a href="#page-3" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition font-bold text-slate-900">
+            <span>&gt; SPECIFICATIONS — ESP32 RED BOARD</span>
+            <span class="font-mono text-xs text-blue-600">Page 3</span>
+          </a>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">CONTENT</div>
+            <a href="#page-4" class="flex items-center justify-between py-1 hover:text-blue-600 font-semibold text-slate-800">
+              <span>: HOW TO PROGRAM THE ESP32 &amp; PINOUT</span>
+              <span class="font-mono text-xs text-blue-600">Page 4</span>
+            </a>
+            <a href="#page-5" class="flex items-center justify-between py-1 hover:text-blue-600 font-semibold text-slate-800">
+              <span>: INSTALLING ARDUINO IDE</span>
+              <span class="font-mono text-xs text-blue-600">Page 5</span>
+            </a>
+            <a href="#page-6" class="flex items-center justify-between py-1 hover:text-blue-600 font-semibold text-slate-800">
+              <span>: INSTALLING ESP32 IN ARDUINO IDE</span>
+              <span class="font-mono text-xs text-blue-600">Pages 6–11</span>
+            </a>
+          </div>
+          <a href="#page-12" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition font-bold text-slate-900">
+            <span>&gt; ASSEMBLY OF RAMBO ROVER</span>
+            <span class="font-mono text-xs text-blue-600">Pages 12–15</span>
+          </a>
+          <a href="#page-16" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition">
+            <div>
+              <div class="font-bold text-slate-900">PROJECT 1: BLUETOOTH CONTROL ROVER</div>
+              <div class="text-xs text-slate-500">Arduino Car App &amp; Sample Code</div>
+            </div>
+            <span class="font-mono text-xs font-bold text-blue-600">Pages 16–21</span>
+          </a>
+          <a href="#page-22" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition">
+            <div>
+              <div class="font-bold text-slate-900">PROJECT 2: AUTONOMOUS PATH FINDER</div>
+              <div class="text-xs text-slate-500">&rarr; Circuit Diagram &amp; Ultrasonic Code</div>
+            </div>
+            <span class="font-mono text-xs font-bold text-blue-600">Pages 22–25</span>
+          </a>
+          <a href="#page-26" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition">
+            <div>
+              <div class="font-bold text-slate-900">PROJECT 3: FIRE DETECTOR</div>
+              <div class="text-xs text-slate-500">&rarr; Circuit Diagram &amp; Fire Sensor Code</div>
+            </div>
+            <span class="font-mono text-xs font-bold text-blue-600">Pages 26–30</span>
+          </a>
+          <a href="#page-31" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition">
+            <div>
+              <div class="font-bold text-slate-900">PROJECT 4: BEAM FOLLOWER</div>
+              <div class="text-xs text-slate-500">&rarr; Circuit Diagram &amp; IR Line Tracking Code</div>
+            </div>
+            <span class="font-mono text-xs font-bold text-blue-600">Pages 31–36</span>
+          </a>
+          <a href="#page-37" class="flex items-center justify-between p-3 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 transition font-extrabold text-red-800">
+            <span>&rarr; ALL CODES (Quick Links)</span>
+            <span class="font-mono text-xs">Page 37</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 3: SPECIFICATIONS ==================== -->
+    <article id="page-3" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Specifications</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 3 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Specifications – ESP32 RED BOARD</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            The following table shows a summary of the <strong>ESP32 DEVKIT V1 DOIT</strong> board features and specifications:
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full text-sm border-collapse">
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-slate-50/70"><th class="py-3 px-4 text-left font-bold text-slate-800 w-1/3">Number of cores</th><td class="py-3 px-4 text-slate-700">2 (dual core)</td></tr>
+              <tr><th class="py-3 px-4 text-left font-bold text-slate-800">Wi-Fi</th><td class="py-3 px-4 text-slate-700">2.4 GHz up to 150 Mbits/s</td></tr>
+              <tr class="bg-slate-50/70"><th class="py-3 px-4 text-left font-bold text-slate-800">Bluetooth</th><td class="py-3 px-4 text-slate-700">BLE (Bluetooth Low Energy) and legacy Bluetooth</td></tr>
+              <tr><th class="py-3 px-4 text-left font-bold text-slate-800">Architecture</th><td class="py-3 px-4 text-slate-700">32 bits</td></tr>
+              <tr class="bg-slate-50/70"><th class="py-3 px-4 text-left font-bold text-slate-800">Clock frequency</th><td class="py-3 px-4 text-slate-700">Up to 240 MHz</td></tr>
+              <tr><th class="py-3 px-4 text-left font-bold text-slate-800">RAM</th><td class="py-3 px-4 text-slate-700">512 KB</td></tr>
+              <tr class="bg-slate-50/70"><th class="py-3 px-4 text-left font-bold text-slate-800">Pins</th><td class="py-3 px-4 text-slate-700">30, 36, or 38 (depending on the model)</td></tr>
+              <tr><th class="py-3 px-4 text-left font-bold text-slate-800 align-top">Peripherals</th><td class="py-3 px-4 text-slate-700 leading-relaxed">Capacitive touch, ADC (analog to digital converter), DAC (digital to analog converter), I2C (Inter-Integrated Circuit), UART (universal asynchronous receiver/transmitter), CAN 2.0 (Controller Area Network), SPI (Serial Peripheral Interface), I2S (Integrated Inter-IC Sound), RMII (Reduced Media-Independent Interface), PWM (pulse width modulation), and more.</td></tr>
+              <tr class="bg-slate-50/70"><th class="py-3 px-4 text-left font-bold text-slate-800">Built-in buttons</th><td class="py-3 px-4 text-slate-700">RESET and BOOT buttons</td></tr>
+              <tr><th class="py-3 px-4 text-left font-bold text-slate-800">Built-in LEDs</th><td class="py-3 px-4 text-slate-700">Built-in blue LED connected to GPIO2; built-in red LED that shows the board is being powered</td></tr>
+              <tr class="bg-slate-50/70"><th class="py-3 px-4 text-left font-bold text-slate-800">USB to UART bridge</th><td class="py-3 px-4 text-slate-700 font-mono">CP2102</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 bg-blue-50 border border-blue-100 rounded-xl p-3.5">
+          This particular ESP32 board comes with <strong>36 pins, 18 on each side</strong>. The number of available GPIOs depends on your board model.
+        </p>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 4: RED BOARD PINOUT & HOW TO PROGRAM ==================== -->
+    <article id="page-4" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Red Board Pinout</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 4 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-extrabold text-slate-900">Pin Diagram of Red Board</h2>
+          <span class="text-xs font-semibold text-blue-600">Tap diagram to zoom</span>
+        </div>
+
+        <div id="svg-redboard-pinout" class="diagram-box rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Page 4 — Pin Diagram of LabonKit Red Board"></div>
+        <p class="text-center text-xs font-semibold text-slate-500">Diagram that show pin diagram of Red Board</p>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <h3 class="text-lg font-extrabold text-slate-900">How to Program the ESP32?</h3>
+          <p class="text-sm text-slate-700">The ESP32 can be programmed using different firmware and programming languages. You can use:</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+            <li><strong>Arduino C/C++</strong> using the Arduino core for the ESP32</li>
+            <li><strong>Espressif IDF</strong> (IoT Development Framework)</li>
+            <li><strong>MicroPython</strong></li>
+            <li><strong>JavaScript</strong></li>
+            <li><strong>LUA</strong></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 5: INSTALLING ARDUINO IDE ==================== -->
+    <article id="page-5" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Arduino IDE Setup</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 5 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="space-y-2">
+          <h2 class="text-xl font-extrabold text-slate-900">&bull; Programming ESP32 with Arduino IDE</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            To program your boards, you need an IDE to write your code. For beginners, we recommend using the <strong>Arduino IDE</strong>. While it's not the best IDE, it works well and is simple and intuitive to use for beginners. After getting familiar with Arduino IDE and starting to create more complex projects, you may find it useful to use <strong>VS Code with the PlatformIO extension</strong> instead. If you're just getting started with the ESP32, start with the Arduino IDE.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-lg font-bold text-slate-900">&bull; Installing Arduino IDE</h3>
+          <p class="text-sm text-slate-700">
+            To run Arduino IDE, you need to install JAVA on your computer if required:
+            <a href="https://www.java.com/download" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">https://www.java.com/download</a>
+          </p>
+          <p class="text-sm text-slate-700">
+            <strong>Downloading and Installing Arduino IDE:</strong> Visit
+            <a href="https://www.arduino.cc/en/Main/Software" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-medium">https://www.arduino.cc/en/Main/Software</a>
+            and download the version for your operating system.
+          </p>
+        </div>
+
+        <!-- Styled Mockup of Arduino IDE 2.3.2 Download Options -->
+        <div class="grid sm:grid-cols-5 rounded-2xl overflow-hidden border border-teal-700/30 shadow-sm">
+          <div class="sm:col-span-3 bg-white p-5 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-black text-lg flex items-center justify-center">&infin;</span>
+              <div class="font-extrabold text-slate-900">Arduino IDE 2.3.2</div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              The new major release of the Arduino IDE is faster and even more powerful! In addition to a more modern editor and a more responsive interface, it features autocompletion, code navigation, and even a live debugger.
+            </p>
+          </div>
+          <div class="sm:col-span-2 bg-teal-700 text-white p-5 space-y-1.5 text-xs">
+            <div class="font-extrabold tracking-wider uppercase text-teal-200 mb-2">Download Options</div>
+            <div><strong>Windows</strong> Win 10 and newer, 64 bits</div>
+            <div><strong>Windows</strong> MSI installer / ZIP file</div>
+            <div class="pt-1"><strong>Linux</strong> AppImage 64 bits (X86-64)</div>
+            <div><strong>Linux</strong> ZIP file 64 bits (X86-64)</div>
+            <div class="pt-1"><strong>macOS</strong> Intel, 10.15: "Catalina" or newer</div>
+            <div><strong>macOS</strong> Apple Silicon, 11: "Big Sur" or newer</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 6: OS INSTALLATION & ESP32 STEP 1 ==================== -->
+    <article id="page-6" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Installing ESP32</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 6 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-6">
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li><strong>&bull; Windows:</strong> Run the file downloaded and follow the instructions in the installation guide.</li>
+          <li><strong>&bull; Mac OS X:</strong> Copy the downloaded file into your Applications folder.</li>
+          <li><strong>&bull; Linux:</strong> Extract the downloaded file, and open the <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-xs">arduino-ide</code> file that will launch the IDE.</li>
+        </ul>
+
+        <!-- Setup Complete Visual Card -->
+        <div class="rounded-xl border border-slate-300 bg-slate-50 p-4 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-xl bg-teal-600 text-white font-black text-2xl flex items-center justify-center shrink-0">&infin;</div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm">Completing Arduino IDE Setup</div>
+            <p class="text-xs text-slate-600 mt-0.5">Arduino IDE has been installed on your computer. Check <strong>Run Arduino IDE</strong> and click <strong>Finish</strong>.</p>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 space-y-3">
+          <h2 class="text-lg font-extrabold text-slate-900">&bull; Installing the ESP32 in Arduino IDE</h2>
+          <p class="text-sm text-slate-700"><strong>1.</strong> In your Arduino IDE 2, go to <strong>File &gt; Preferences</strong>.</p>
+
+          <!-- Clean Menu UI Illustration -->
+          <div class="inline-block rounded-xl border border-slate-300 bg-white shadow-sm overflow-hidden text-xs">
+            <div class="bg-slate-100 px-3 py-1.5 border-b border-slate-200 flex gap-3 font-semibold text-slate-700">
+              <span class="px-1.5 py-0.5 rounded border-2 border-red-600 text-red-700 bg-red-50">File</span>
+              <span>Edit</span><span>Sketch</span><span>Tools</span><span>Help</span>
+            </div>
+            <div class="p-2 w-56 space-y-1 text-slate-600">
+              <div class="flex justify-between px-2 py-1"><span>New Sketch</span><span class="text-slate-400">Ctrl+N</span></div>
+              <div class="flex justify-between px-2 py-1"><span>Open...</span><span class="text-slate-400">Ctrl+O</span></div>
+              <div class="flex justify-between px-2 py-1"><span>Save</span><span class="text-slate-400">Ctrl+S</span></div>
+              <div class="flex justify-between px-2 py-1.5 rounded bg-red-50 border-2 border-red-600 font-bold text-red-800">
+                <span>Preferences...</span><span>Ctrl+Comma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 7: INSTALLING ESP32 STEPS 2 & 3 ==================== -->
+    <article id="page-7" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Boards Manager URL</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 7 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="space-y-3">
+          <p class="text-sm text-slate-800"><strong>2.</strong> Copy and paste the following line into the <strong>Additional Boards Manager URLs</strong> field in Preferences, then click <strong>OK</strong>:</p>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-900 text-slate-100 rounded-xl p-3">
+            <code id="esp32-url-code" class="text-xs font-mono text-sky-300 break-all flex-1">https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code>
+            <button type="button" id="copy-esp32-url-btn"
+              class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 self-start sm:self-center">
+              Copy URL
+            </button>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
+            <div class="font-bold text-slate-800">Note: If you already have the ESP8266 boards URL, separate the URLs with a comma:</div>
+            <code class="block font-mono text-[11px] text-slate-700 break-all">http://arduino.esp8266.com/stable/package_esp8266com_index.json, https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2">
+          <p class="text-sm text-slate-800"><strong>3.</strong> Open the <strong>Boards Manager</strong>. You can go to <strong>Tools &gt; Board &gt; Boards Manager...</strong> or simply click the <strong>Boards Manager icon</strong> in the left-side toolbar.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 8: INSTALLING ESP32 STEP 4 ==================== -->
+    <article id="page-8" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Install ESP32 Package</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 8 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <p class="text-sm text-slate-800"><strong>4.</strong> Search for <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded font-bold">esp32</code> and press the <strong>INSTALL</strong> button for <strong>esp32 by Espressif Systems</strong> (version 3.X).</p>
+
+        <div class="rounded-xl border-2 border-red-500 bg-white p-4 max-w-md space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900 text-sm">esp32 <span class="font-normal text-slate-500">by Espressif Systems</span></span>
+            <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 text-[11px] font-bold">3.0.1 installed</span>
+          </div>
+          <p class="text-xs text-slate-500">Boards included: DOIT ESP32 DEVKIT V1, ESP32 Dev Module, ESP32-C3, ESP32-S3...</p>
+        </div>
+
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+          <li>That's it. It should be installed after a few seconds.</li>
+          <li>After this, <strong>restart your Arduino IDE</strong>.</li>
+          <li>Then, go to <strong>Tools &gt; Board</strong> and check that you have <strong>esp32</strong> boards (such as <strong>DOIT ESP32 DEVKIT V1</strong>) available.</li>
+        </ul>
+        <p class="text-sm font-semibold text-emerald-700">Now, you're ready to start programming your ESP32 using Arduino IDE.</p>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 9: BOARD, PORT & USB DRIVERS ==================== -->
+    <article id="page-9" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Board, Port &amp; Drivers</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 9 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-amber-950">
+          <strong>Important:</strong> You must use a <strong>USB cable with data wires</strong>. Some USB cables from chargers or power banks are power-only and don't transfer data—these won't work.
+        </div>
+
+        <div class="space-y-2 text-sm text-slate-700">
+          <p><strong>1)</strong> With your Arduino IDE open, select your Board in <strong>Tools &gt; Board</strong> menu or click the top drop-down menu and choose <strong>"Select other board and port..."</strong>.</p>
+          <p>Search for <strong>esp32 dev</strong>, select <strong>DOIT ESP32 DEVKIT V1</strong> (or <strong>ESP32 Dev Module</strong>) and your connected <strong>COM port</strong>, then click <strong>OK</strong>.</p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2">
+          <h3 class="text-base font-extrabold text-slate-900">Installing the USB Drivers</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            If you don't see the COM Port in your Arduino IDE, you probably need to install the USB-to-UART drivers on your computer. Most ESP32 boards use either the <strong>CP210x</strong> or the <strong>CH340</strong> chip depending on the board you're using.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 10: BLINK TEST & UPLOADING ==================== -->
+    <article id="page-10" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Test Upload (Blink)</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 10 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <p class="text-sm text-slate-800"><strong>2)</strong> Open the Blink example: <strong>File &gt; Examples &gt; Basics &gt; Blink</strong></p>
+        <p class="text-sm text-slate-800"><strong>3)</strong> A new sketch opens in your Arduino IDE:</p>
+
+        <div id="code-block-blink"></div>
+
+        <p class="text-sm text-slate-800"><strong>4)</strong> Press the <strong>Upload (&rarr;)</strong> button in the Arduino IDE. Wait a few seconds while the code compiles and uploads to your board.</p>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-blue-950 space-y-1">
+          <p><strong>Note:</strong> If you see a lot of dots (<code class="font-mono">........</code>) on the debugging window followed by an upload error, your board didn't enter flashing mode automatically. Click <strong>Upload</strong> again, and when the dots appear, press and hold the onboard <strong>BOOT</strong> button for a couple of seconds.</p>
+          <p class="text-slate-600 text-xs pt-1">Follow these steps every time you upload code to your ESP32 board.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 11: UPLOAD VERIFICATION ==================== -->
+    <article id="page-11" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">LabonKit — Upload Verification</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 11 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <p class="text-sm text-slate-800"><strong>5)</strong> If everything went as expected, it will upload successfully after a few seconds. You'll get a similar message:</p>
+
+        <pre class="bg-slate-950 text-emerald-400 font-mono text-xs p-4 rounded-xl overflow-x-auto leading-relaxed">Writing at 0x000b7163... (96 %)
+Writing at 0x000bc7e1... (100 %)
+Wrote 721168 bytes (468882 compressed) at 0x00010000 in 7.7 seconds (effective 747.8 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...</pre>
+
+        <p class="text-sm text-slate-800"><strong>6)</strong> Open the Arduino IDE <strong>Serial Monitor</strong> at a baud rate of <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded font-bold">115200</code>.</p>
+        <p class="text-sm text-slate-800"><strong>7)</strong> Press the ESP32 onboard <strong>Enable / RESET</strong> button and you will see the onboard LED blink on and off.</p>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 12: ASSEMBLY SECTION DIVIDER ==================== -->
+    <article id="page-12" class="manual-page bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-black/25 text-xs font-semibold text-slate-300">
+        <span>LabonKit — Section Divider</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-white">Page 12 of 37</span>
+      </div>
+      <div class="p-10 sm:p-16 text-center space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold tracking-widest uppercase">Step-by-Step Build</span>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight">ASSEMBLY OF<br/>RAMBO ROVER</h2>
+        <p class="text-sm text-slate-300 max-w-md mx-auto">Follow Steps 1 through 6 on the next three pages to assemble your 4WD ESP32 Rambo Rover.</p>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 13: ASSEMBLY STEPS 1 & 2 ==================== -->
+    <article id="page-13" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">RAMBO ROVER USER MANUAL — Assembly</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 13 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-8">
+        <!-- STEP 1 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">STEP 1</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Prepare All Components</h2>
+          </div>
+          <div id="svg-step-1" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Step 1 — Prepare All Components"></div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Components Required</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>Rambo Rover Controller Board (Red Board &times;1)</li>
+                <li>Chassis Plate &times;1</li>
+                <li>4 Wheels</li>
+                <li>4 N20 Gear Motors</li>
+                <li>9V Battery Pack &times;1</li>
+                <li>Spacers, Screws and Nuts</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Instructions</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
+                <li>Place all components on a clean table.</li>
+                <li>Check that no component is damaged.</li>
+                <li>Arrange screws and nuts separately for easy assembly.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- STEP 2 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">STEP 2</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Attach Motors to Chassis</h2>
+          </div>
+          <div id="svg-step-2" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Step 2 — Attach Motors to Chassis"></div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Components Required</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>Chassis Plate</li>
+                <li>4 N20 Gear Motors</li>
+                <li>Screws and Nuts</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Instructions</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
+                <li>Insert the N20 motors into the side motor slots of the chassis.</li>
+                <li>Align the motor shaft outward.</li>
+                <li>Tighten the screws carefully.</li>
+                <li>Ensure all motors are fixed tightly and do not move.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 14: ASSEMBLY STEPS 3 & 4 ==================== -->
+    <article id="page-14" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">RAMBO ROVER USER MANUAL — Assembly</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 14 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-8">
+        <!-- STEP 3 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">STEP 3</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Install Wheels</h2>
+          </div>
+          <div id="svg-step-3" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Step 3 — Install Wheels"></div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Components Required</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>4 Wheels</li>
+                <li>Mounted Motors</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Instructions</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
+                <li>Push the wheels onto the motor shafts.</li>
+                <li>Press gently until fully fitted.</li>
+                <li>Rotate wheels by hand to check smooth movement.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- STEP 4 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">STEP 4</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Mount the Controller Board</h2>
+          </div>
+          <div id="svg-step-4" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Step 4 — Mount the Controller Board"></div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Components Required</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>Rambo Rover Red Board</li>
+                <li>Chassis</li>
+                <li>White Spacers</li>
+                <li>Screws and Nuts</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Instructions</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
+                <li>Place spacers on the chassis mounting holes.</li>
+                <li>Keep the USB side facing outward.</li>
+                <li>Align the board holes with spacers.</li>
+                <li>Tighten the screws carefully.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 15: ASSEMBLY STEPS 5 & 6 ==================== -->
+    <article id="page-15" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">RAMBO ROVER USER MANUAL — Assembly</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 15 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-8">
+        <!-- STEP 5 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">STEP 5</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Connect Motors and Battery</h2>
+          </div>
+          <div id="svg-step-5" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Step 5 — Connect Motors and Battery"></div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Components Required</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>Motor Wires (N20 Motor &times;4)</li>
+                <li>9V Battery Pack &times;1</li>
+                <li>Rambo Rover Board</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Instructions</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
+                <li>Connect the left and right motor wires to the motor ports (<strong>M1, M2, M3, M4</strong>).</li>
+                <li>Check that all wire connections are tight.</li>
+                <li>Connect the battery pack to the power connector.</li>
+                <li>Arrange wires properly to avoid touching the wheels.</li>
+                <li class="font-bold text-amber-800">Do not plug the battery until all connections are complete.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- STEP 6 -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">STEP 6</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Program and Control the Rover</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Components Required</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>USB Cable &times;1</li>
+                <li>Computer / Laptop (Arduino IDE)</li>
+                <li>Rambo Rover</li>
+                <li>Bluetooth Mobile App (Arduino Car)</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Instructions</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-700">
+                <li>Connect the Rambo Rover board to the computer using a USB cable.</li>
+                <li>Upload the Arduino code using Arduino IDE.</li>
+                <li>Switch ON the rover power supply.</li>
+                <li>Connect the rover to a mobile phone through Bluetooth.</li>
+                <li>Use the Bluetooth car control app to move the rover forward, backward, left, and right.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 16: PROJECT 1 DIVIDER ==================== -->
+    <article id="page-16" class="manual-page bg-gradient-to-br from-blue-900 via-slate-900 to-slate-900 text-white">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-black/25 text-xs font-semibold text-slate-300">
+        <span>LabonKit — Project 1</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-white">Page 16 of 37</span>
+      </div>
+      <div class="p-10 sm:p-14 text-center space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold tracking-widest uppercase">Project 1</span>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight">ROVER WITH<br/>BLUETOOTH CONTROL</h2>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 17: ARDUINO CAR APP ==================== -->
+    <article id="page-17" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">Project 1 — Arduino Car App</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 17 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Connect &amp; Control Rambo Rover Using Arduino Car App</h2>
+        <div id="svg-p1-app" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Page 17 — Arduino Car App Interface"></div>
+
+        <div class="grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-blue-700 text-xs uppercase mb-1">Step 1 — Install the App</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li>Open Google Play Store</li>
+              <li>Search <strong>"Arduino Car"</strong> (ONE DAY OF CODE)</li>
+              <li>Install and open the application on your phone</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-blue-700 text-xs uppercase mb-1">Step 2 — Power ON the Rover</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li>Connect the 9V battery pack</li>
+              <li>Switch ON the rover</li>
+              <li>Wait for Bluetooth activation &amp; keep near phone</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-blue-700 text-xs uppercase mb-1">Step 3 — Connect Bluetooth</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li>Turn ON mobile Bluetooth</li>
+              <li>Tap the Bluetooth icon in the app</li>
+              <li>Select <strong>ESP32-rover 1</strong> (PIN: <code class="font-mono">1234</code>)</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-blue-700 text-xs uppercase mb-1">Step 4 — Control the Rover</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li>Use D-pad buttons: Forward, Backward, Left, Right</li>
+              <li>Adjust servos / speed using sliders</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGES 18–21: PROJECT 1 CODE ==================== -->
+    <article id="page-18" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">SAMPLE CODE — Bluetooth Car (Rambo Rover)</span>
+        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono">Pages 18–21 of 37</span>
+      </div>
+      <div class="p-5 sm:p-7 space-y-3">
+        <p class="text-xs text-slate-500">Complete sketch spanning Pages 18, 19, 20, and 21 of the manual—cleaned and ready to paste into Arduino IDE.</p>
+        <div id="code-block-p1"></div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 22: PROJECT 2 DIVIDER ==================== -->
+    <article id="page-22" class="manual-page bg-gradient-to-br from-emerald-900 via-slate-900 to-slate-900 text-white">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-black/25 text-xs font-semibold text-slate-300">
+        <span>LabonKit — Project 2</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-white">Page 22 of 37</span>
+      </div>
+      <div class="p-10 sm:p-14 text-center space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold tracking-widest uppercase">Project 2</span>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight">AUTONOMOUS<br/>PATH FINDER</h2>
+        <p class="text-xs sm:text-sm tracking-widest uppercase text-emerald-200 font-semibold">Smart Rover Autonomous Navigation &bull; Obstacle Avoidance</p>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 23: PROJECT 2 CIRCUIT & STEPS ==================== -->
+    <article id="page-23" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">Project 2 — Circuit Diagram (HC-SR04)</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 23 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Autonomous Path Finder Using Ultrasonic Sensor</h2>
+        <div id="svg-p2-circuit" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Page 23 — HC-SR04 Ultrasonic Sensor Circuit Diagram"></div>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
+          <li>Connect the ultrasonic sensor (HC-SR04) to the Rambo Rover board using jumper wires. Attach <strong>VCC (5V)</strong>, <strong>GND</strong>, <strong>TRIG (GPIO 23)</strong>, and <strong>ECHO (GPIO 22)</strong> pins correctly.</li>
+          <li>Mount the ultrasonic sensor on the front side of the rover so it can detect obstacles ahead.</li>
+          <li>Upload the autonomous path finder code to the rover using Arduino IDE and power on the rover.</li>
+          <li>Place the rover on a flat surface. The ultrasonic sensor will continuously measure the distance of nearby objects.</li>
+          <li>When an obstacle is detected, the rover automatically stops, changes direction, and finds a clear path to move forward.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== PAGES 24–25: PROJECT 2 CODE ==================== -->
+    <article id="page-24" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">SAMPLE CODE — Autonomous Path Finder</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono">Pages 24–25 of 37</span>
+      </div>
+      <div class="p-5 sm:p-7 space-y-3">
+        <p class="text-xs text-slate-500">Complete sketch spanning Pages 24 and 25 of the manual.</p>
+        <div id="code-block-p2"></div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 26: PROJECT 3 DIVIDER ==================== -->
+    <article id="page-26" class="manual-page bg-gradient-to-br from-red-900 via-slate-900 to-slate-900 text-white">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-black/25 text-xs font-semibold text-slate-300">
+        <span>LabonKit — Project 3</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-white">Page 26 of 37</span>
+      </div>
+      <div class="p-10 sm:p-14 text-center space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold tracking-widest uppercase">Project 3</span>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight">ROVER WITH<br/>FIRE DETECTION</h2>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 27: PROJECT 3 CIRCUIT & STEPS ==================== -->
+    <article id="page-27" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">Project 3 — Fire Detection Circuit Diagram</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 27 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Fire Detection Using Fire Sensor &amp; Buzzer</h2>
+        <div id="svg-p3-circuit" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Page 27 — Fire Detection Circuit Diagram"></div>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
+          <li>Connect the <strong>VCC</strong> pin of both fire sensors to the <strong>3.3V</strong> and <strong>5V</strong> pin respectively of the ESP32 rover board to provide power to the sensors.</li>
+          <li>Connect the <strong>GND</strong> pin of both fire sensors to different <strong>GND</strong> pins of the ESP32 rover board to establish a common ground reference.</li>
+          <li>Connect the <strong>OUT (DO)</strong> pin of the Right Fire Sensor to <strong>IO1</strong> and the <strong>OUT (DO)</strong> pin of the Left Fire Sensor to <strong>IO2</strong> on the ESP32 rover board.</li>
+          <li>Upload the Fire Detector code to the ESP32 robot board using Arduino IDE and power on the rover.</li>
+          <li>After changing direction, the rover searches for a safe path (no flame detected) and then moves forward automatically.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== PAGES 28–30: PROJECT 3 CODE ==================== -->
+    <article id="page-28" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">SAMPLE CODE — Fire Detection Rover</span>
+        <span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-mono">Pages 28–30 of 37</span>
+      </div>
+      <div class="p-5 sm:p-7 space-y-3">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+          <strong>Pinout Tip:</strong> The manual's printed code below uses <code class="font-mono">#define RIGHT_FIRE_SENSOR 1</code> and <code class="font-mono">#define LEFT_FIRE_SENSOR 2</code>. If you wire to the Red Board's <strong>IO1</strong> and <strong>IO2</strong> header pins, those map to <strong>GPIO 36</strong> and <strong>GPIO 39</strong> on the ESP32.
+        </div>
+        <div id="code-block-p3"></div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 31: PROJECT 4 DIVIDER ==================== -->
+    <article id="page-31" class="manual-page bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-900 text-white">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-black/25 text-xs font-semibold text-slate-300">
+        <span>LabonKit — Project 4</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-white">Page 31 of 37</span>
+      </div>
+      <div class="p-10 sm:p-14 text-center space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-500 text-white text-xs font-extrabold tracking-widest uppercase">Project 4</span>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight">BEAM FOLLOWER<br/>SMART ROVER</h2>
+        <p class="text-xs sm:text-sm tracking-widest uppercase text-indigo-200 font-semibold">Line Tracking Using IR Sensors &bull; Autonomous Navigation</p>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 32: PROJECT 4 CIRCUIT & STEPS ==================== -->
+    <article id="page-32" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">Project 4 — Beam Follower Circuit Diagram</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono">Page 32 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <h2 class="text-xl font-extrabold text-slate-900">Beam Follower Using IR Sensors</h2>
+        <div id="svg-p4-circuit" class="diagram-box rounded-xl border border-slate-200 bg-slate-50 overflow-hidden cursor-zoom-in" data-zoom-title="Page 32 — Beam Follower IR Sensor Circuit Diagram"></div>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
+          <li>Connect the <strong>VCC</strong> pin of both IR sensors to the <strong>3.3V</strong> and <strong>5V</strong> pin respectively of the ESP32 rover board to provide power.</li>
+          <li>Connect the <strong>GND</strong> pin of both IR sensors to <strong>GND</strong> pins of the ESP32 rover board to establish a common ground reference.</li>
+          <li>Connect the <strong>OUT (DO)</strong> pin of the Left IR Sensor to <strong>IO1 (GPIO 36)</strong> and the Right IR Sensor to <strong>IO2 (GPIO 39)</strong> on the ESP32 rover board.</li>
+          <li>Upload the Beam Follower (Line Follower) code to the ESP32 robot board using Arduino IDE and power on the rover.</li>
+          <li>The IR sensors continuously detect the contrast between the black line and the surrounding surface. The ESP32 automatically adjusts direction to follow the line.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== PAGES 33–36: PROJECT 4 CODE ==================== -->
+    <article id="page-33" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+        <span class="font-bold text-slate-900">SAMPLE CODE — Beam Follower (IR Sensors)</span>
+        <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono">Pages 33–36 of 37</span>
+      </div>
+      <div class="p-5 sm:p-7 space-y-3">
+        <p class="text-xs text-slate-500">Complete sketch spanning Pages 33, 34, 35, and 36 of the manual.</p>
+        <div id="code-block-p4"></div>
+      </div>
+    </article>
+
+    <!-- ==================== PAGE 37: ALL THE REQUIRED CODE ==================== -->
+    <article id="page-37" class="manual-page">
+      <div class="flex items-center justify-between px-5 py-2.5 bg-slate-900 text-white text-xs font-semibold">
+        <span>LabonKit — Quick Code Directory</span>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono">Page 37 of 37</span>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <h2 class="text-2xl font-black text-slate-900 tracking-tight">ALL THE REQUIRED CODE</h2>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Check here &rarr; Jump, Copy, or Download .ino</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-left text-xs uppercase text-slate-500">
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Project</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="page-37-table-body" class="divide-y divide-slate-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ==================== COPY CODES MODAL / DRAWER ==================== -->
+  <div id="codes-drawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-2xl bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Quick Copy — All Arduino Codes</h2>
+          <p class="text-xs text-slate-500">1-tap Copy or Download .ino for any Rambo Rover project</p>
+        </div>
+        <button type="button" id="close-codes-drawer-btn"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+          Close &times;
+        </button>
+      </div>
+      <div id="codes-drawer-list" class="p-4 sm:p-5 overflow-y-auto space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ZOOM LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-5">
+    <div class="w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+        <span id="lightbox-title" class="text-xs sm:text-sm font-bold text-slate-800 truncate pr-4">Diagram Preview</span>
+        <button type="button" id="lightbox-close-btn"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+          Close &times;
+        </button>
+      </div>
+      <div id="lightbox-body" class="p-3 sm:p-5 bg-slate-100 max-h-[82vh] overflow-auto flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" id="back-to-top-btn" aria-label="Back to top"
+    class="fixed bottom-5 right-5 z-40 hidden items-center justify-center w-11 h-11 rounded-full bg-slate-900 hover:bg-blue-600 text-white shadow-lg transition">
+    &uarr;
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE ARDUINO SKETCHES (FAITHFUL TO THE 37-PAGE PDF)
+    // =========================================================================
+    const CODE_LIBRARY = {
+      blink: {
+        title: "Blink Test Sketch (Page 10)",
+        filename: "Blink_Test.ino",
+        anchor: "#page-10",
+        code: `// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH); // turn the LED on (HIGH is the voltage level)
+  delay(1000);                     // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);  // turn the LED off by making the voltage LOW
+  delay(1000);                     // wait for a second
+}`
+      },
+      p1: {
+        num: 1,
+        title: "BLUETOOTH CONTROL ROVER",
+        filename: "Project1_Bluetooth_Rover.ino",
+        anchor: "#page-18",
+        code: `#include <ESP32Servo.h>
+#include "BluetoothSerial.h"
+
+const char *pin = "1234";
+String device_name = "ESP32-rover 1";
+
+// Motor Pins
+const int M1_F = 32; // Motor 1 Forward
+const int M1_R = 33; // Motor 1 Reverse
+const int M2_F = 25;
+const int M2_R = 26;
+const int M3_F = 27;
+const int M3_R = 14;
+const int M4_F = 12;
+const int M4_R = 13;
+
+// Servos & Sensors
+const int PIN_SERVO_A = 18;
+const int PIN_SERVO_B = 19;
+const int PIN_TRIG = 23;
+const int PIN_ECHO = 22;
+const int PIN_LED = 15;
+const int PIN_LED_2 = 2;
+
+BluetoothSerial SerialBT;
+Servo servoA;
+Servo servoB;
+String numericPart = "";
+char codeReceived = 'S';
+
+void setup() {
+  Serial.begin(115200);
+  SerialBT.begin(device_name);
+  SerialBT.setTimeout(10);
+
+  // Motor pins
+  pinMode(M1_F, OUTPUT); pinMode(M1_R, OUTPUT);
+  pinMode(M2_F, OUTPUT); pinMode(M2_R, OUTPUT);
+  pinMode(M3_F, OUTPUT); pinMode(M3_R, OUTPUT);
+  pinMode(M4_F, OUTPUT); pinMode(M4_R, OUTPUT);
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_LED_2, OUTPUT);
+
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+  servoA.attach(PIN_SERVO_A, 500, 2400);
+  servoB.attach(PIN_SERVO_B, 500, 2400);
+
+  pinMode(PIN_TRIG, OUTPUT);
+  pinMode(PIN_ECHO, INPUT);
+
+  stopMotors();
+  Serial.println("ESP32 Car Ready!");
+}
+
+void loop() {
+  if (Serial.available()) SerialBT.write(Serial.read());
+
+  while (SerialBT.available()) {
+    String line = SerialBT.readStringUntil('\\n');
+    line.trim();
+    if (line.length() == 0) continue;
+
+    numericPart = "";
+    codeReceived = 'S';
+
+    for (char c : line) {
+      if (isDigit(c)) numericPart += c;
+      else if (c != '\\n' && c != '\\r') codeReceived = c;
+    }
+
+    switch (codeReceived) {
+      case 'F': goForward(); break;
+      case 'B': goBackward(); break;
+      case 'L': turnLeft(); break;
+      case 'R': turnRight(); break;
+      case 'S': stopMotors(); break;
+      case 'M': digitalWrite(PIN_LED, HIGH); break;
+      case 'm': digitalWrite(PIN_LED, LOW); break;
+      case 'N': digitalWrite(PIN_LED_2, HIGH); break;
+      case 'n': digitalWrite(PIN_LED_2, LOW); break;
+      case 'J': if (numericPart != "") servoA.write(numericPart.toInt()); break;
+      case 'K': if (numericPart != "") servoB.write(numericPart.toInt()); break;
+    }
+  }
+
+  SerialBT.print("D");
+  SerialBT.println(measureDistance());
+  delay(20);
+}
+
+// MOTOR FUNCTIONS
+void motorWrite(int fwd, int rev, int state) {
+  digitalWrite(fwd, state > 0 ? HIGH : LOW);
+  digitalWrite(rev, state < 0 ? HIGH : LOW);
+}
+
+void goForward() {
+  motorWrite(M1_F, M1_R, 1);
+  motorWrite(M2_F, M2_R, 1);
+  motorWrite(M3_F, M3_R, 1);
+  motorWrite(M4_F, M4_R, 1);
+}
+
+void goBackward() {
+  motorWrite(M1_F, M1_R, -1);
+  motorWrite(M2_F, M2_R, -1);
+  motorWrite(M3_F, M3_R, -1);
+  motorWrite(M4_F, M4_R, -1);
+}
+
+void turnLeft() {
+  // Diagonal style turning - Best for rotation
+  motorWrite(M1_F, M1_R, -1); // Front Left Backward
+  motorWrite(M2_F, M2_R, 1);  // Front Right Forward
+  motorWrite(M3_F, M3_R, -1); // Rear Left Backward
+  motorWrite(M4_F, M4_R, 1);  // Rear Right Forward
+}
+
+void turnRight() {
+  motorWrite(M1_F, M1_R, 1);  // Front Left Forward
+  motorWrite(M2_F, M2_R, -1); // Front Right Backward
+  motorWrite(M3_F, M3_R, 1);  // Rear Left Forward
+  motorWrite(M4_F, M4_R, -1); // Rear Right Backward
+}
+
+void stopMotors() {
+  motorWrite(M1_F, M1_R, 0);
+  motorWrite(M2_F, M2_R, 0);
+  motorWrite(M3_F, M3_R, 0);
+  motorWrite(M4_F, M4_R, 0);
+}
+
+long measureDistance() {
+  digitalWrite(PIN_TRIG, LOW);
+  delayMicroseconds(5);
+  digitalWrite(PIN_TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(PIN_TRIG, LOW);
+  long duration = pulseIn(PIN_ECHO, HIGH, 25000);
+  return (duration == 0) ? 999 : duration / 58;
+}`
+      },
+      p2: {
+        num: 2,
+        title: "AUTONOMOUS PATH FINDER",
+        filename: "Project2_Autonomous_PathFinder.ino",
+        anchor: "#page-24",
+        code: `#include <ESP32Servo.h>
+
+const int motorPins[4][2] = {{32,33},{25,26},{27,14},{12,13}};
+const int SERVO_A = 18, SERVO_B = 19;
+const int TRIG = 23, ECHO = 22;
+const int LED = 15, LED2 = 2;
+
+Servo servoA, servoB;
+const int SAFE_DIST = 25;
+const int TURN_TIME = 450;
+const int BACK_TIME = 300;
+
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i < 4; i++) {
+    pinMode(motorPins[i][0], OUTPUT);
+    pinMode(motorPins[i][1], OUTPUT);
+  }
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  pinMode(LED, OUTPUT); pinMode(LED2, OUTPUT);
+
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+  servoA.attach(SERVO_A, 500, 2400);
+  servoB.attach(SERVO_B, 500, 2400);
+  servoA.write(90); servoB.write(90);
+
+  stopMotors();
+  digitalWrite(LED2, HIGH);
+  Serial.println("Auto Rover Ready!");
+  delay(800);
+}
+
+void loop() {
+  int dist = getDistance();
+  if (dist > SAFE_DIST && dist < 300) {
+    goForward();
+    digitalWrite(LED, LOW);
+  } else {
+    digitalWrite(LED, HIGH);
+    avoid();
+  }
+  delay(50);
+}
+
+void motor(int m, int s) {
+  digitalWrite(motorPins[m][0], s > 0 ? HIGH : LOW);
+  digitalWrite(motorPins[m][1], s < 0 ? HIGH : LOW);
+}
+
+void goForward()  { for (int i = 0; i < 4; i++) motor(i, 1); }
+void goBackward() { for (int i = 0; i < 4; i++) motor(i, -1); }
+void turnLeft()   { motor(0,-1); motor(1,1); motor(2,-1); motor(3,1); }
+void turnRight()  { motor(0,1); motor(1,-1); motor(2,1); motor(3,-1); }
+void stopMotors() { for (int i = 0; i < 4; i++) motor(i, 0); }
+
+long getDistance() {
+  digitalWrite(TRIG, LOW); delayMicroseconds(5);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long dur = pulseIn(ECHO, HIGH, 30000);
+  return (dur == 0) ? 999 : dur / 58;
+}
+
+void avoid() {
+  goBackward(); delay(BACK_TIME); stopMotors(); delay(150);
+  turnLeft(); delay(TURN_TIME); stopMotors(); delay(200);
+  if (getDistance() < SAFE_DIST) {
+    turnRight(); delay(TURN_TIME * 2); stopMotors(); delay(200);
+  }
+}`
+      },
+      p3: {
+        num: 3,
+        title: "FIRE DETECTOR",
+        filename: "Project3_Fire_Detector.ino",
+        anchor: "#page-28",
+        code: `// Fire Detection Rover
+#define RIGHT_FIRE_SENSOR 1
+#define LEFT_FIRE_SENSOR 2
+
+// Motor Pins
+#define M1_F 32
+#define M1_R 33
+#define M2_F 25
+#define M2_R 26
+#define M3_F 27
+#define M3_R 14
+#define M4_F 12
+#define M4_R 13
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(RIGHT_FIRE_SENSOR, INPUT);
+  pinMode(LEFT_FIRE_SENSOR, INPUT);
+
+  pinMode(M1_F, OUTPUT);
+  pinMode(M1_R, OUTPUT);
+  pinMode(M2_F, OUTPUT);
+  pinMode(M2_R, OUTPUT);
+  pinMode(M3_F, OUTPUT);
+  pinMode(M3_R, OUTPUT);
+  pinMode(M4_F, OUTPUT);
+  pinMode(M4_R, OUTPUT);
+
+  stopRobot();
+}
+
+void loop() {
+  int rightFire = digitalRead(RIGHT_FIRE_SENSOR);
+  int leftFire = digitalRead(LEFT_FIRE_SENSOR);
+
+  Serial.print("Right: ");
+  Serial.print(rightFire);
+  Serial.print(" Left: ");
+  Serial.println(leftFire);
+
+  if (rightFire == LOW && leftFire == LOW) {
+    moveForward();
+  }
+  else if (rightFire == LOW && leftFire == HIGH) {
+    turnRight();
+  }
+  else if (rightFire == HIGH && leftFire == LOW) {
+    turnLeft();
+  }
+  else {
+    stopRobot();
+  }
+
+  delay(100);
+}
+
+void moveForward() {
+  digitalWrite(M1_F, HIGH); digitalWrite(M1_R, LOW);
+  digitalWrite(M2_F, HIGH); digitalWrite(M2_R, LOW);
+  digitalWrite(M3_F, HIGH); digitalWrite(M3_R, LOW);
+  digitalWrite(M4_F, HIGH); digitalWrite(M4_R, LOW);
+}
+
+void turnLeft() {
+  digitalWrite(M1_F, LOW);  digitalWrite(M1_R, HIGH);
+  digitalWrite(M2_F, LOW);  digitalWrite(M2_R, HIGH);
+  digitalWrite(M3_F, HIGH); digitalWrite(M3_R, LOW);
+  digitalWrite(M4_F, HIGH); digitalWrite(M4_R, LOW);
+}
+
+void turnRight() {
+  digitalWrite(M1_F, HIGH); digitalWrite(M1_R, LOW);
+  digitalWrite(M2_F, HIGH); digitalWrite(M2_R, LOW);
+  digitalWrite(M3_F, LOW);  digitalWrite(M3_R, HIGH);
+  digitalWrite(M4_F, LOW);  digitalWrite(M4_R, HIGH);
+}
+
+void stopRobot() {
+  digitalWrite(M1_F, LOW); digitalWrite(M1_R, LOW);
+  digitalWrite(M2_F, LOW); digitalWrite(M2_R, LOW);
+  digitalWrite(M3_F, LOW); digitalWrite(M3_R, LOW);
+  digitalWrite(M4_F, LOW); digitalWrite(M4_R, LOW);
+}`
+      },
+      p4: {
+        num: 4,
+        title: "BEAM FOLLOWER",
+        filename: "Project4_Beam_Follower.ino",
+        anchor: "#page-33",
+        code: `// =========================================
+// ESP32 RAMBO ROVER - BEAM FOLLOWER
+// =========================================
+
+// Motor Pins
+const int M1_F = 32;
+const int M1_R = 33;
+const int M2_F = 25;
+const int M2_R = 26;
+const int M3_F = 27;
+const int M3_R = 14;
+const int M4_F = 12;
+const int M4_R = 13;
+
+// IR Sensors
+const int IR_LEFT = 36;
+const int IR_RIGHT = 39;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(M1_F, OUTPUT);
+  pinMode(M1_R, OUTPUT);
+  pinMode(M2_F, OUTPUT);
+  pinMode(M2_R, OUTPUT);
+  pinMode(M3_F, OUTPUT);
+  pinMode(M3_R, OUTPUT);
+  pinMode(M4_F, OUTPUT);
+  pinMode(M4_R, OUTPUT);
+
+  pinMode(IR_LEFT, INPUT);
+  pinMode(IR_RIGHT, INPUT);
+
+  stopMotors();
+  Serial.println("Beam Follower Ready");
+}
+
+void loop() {
+  beamFollower();
+  delay(10);
+}
+
+// =========================================
+// BEAM FOLLOWER
+// =========================================
+void beamFollower() {
+  int leftSensor = digitalRead(IR_LEFT);
+  int rightSensor = digitalRead(IR_RIGHT);
+
+  Serial.print("Left: ");
+  Serial.print(leftSensor);
+  Serial.print(" Right: ");
+  Serial.println(rightSensor);
+
+  if (leftSensor == LOW && rightSensor == LOW) {
+    goForward();
+  }
+  else if (leftSensor == LOW && rightSensor == HIGH) {
+    turnLeft();
+  }
+  else if (leftSensor == HIGH && rightSensor == LOW) {
+    turnRight();
+  }
+  else {
+    stopMotors();
+  }
+}
+
+void motorWrite(int fwd, int rev, int state) {
+  digitalWrite(fwd, state > 0 ? HIGH : LOW);
+  digitalWrite(rev, state < 0 ? HIGH : LOW);
+}
+
+void goForward() {
+  motorWrite(M1_F, M1_R, 1);
+  motorWrite(M2_F, M2_R, 1);
+  motorWrite(M3_F, M3_R, 1);
+  motorWrite(M4_F, M4_R, 1);
+}
+
+void goBackward() {
+  motorWrite(M1_F, M1_R, -1);
+  motorWrite(M2_F, M2_R, -1);
+  motorWrite(M3_F, M3_R, -1);
+  motorWrite(M4_F, M4_R, -1);
+}
+
+void turnLeft() {
+  motorWrite(M1_F, M1_R, -1);
+  motorWrite(M2_F, M2_R, 1);
+  motorWrite(M3_F, M3_R, -1);
+  motorWrite(M4_F, M4_R, 1);
+}
+
+void turnRight() {
+  motorWrite(M1_F, M1_R, 1);
+  motorWrite(M2_F, M2_R, -1);
+  motorWrite(M3_F, M3_R, 1);
+  motorWrite(M4_F, M4_R, -1);
+}
+
+void stopMotors() {
+  motorWrite(M1_F, M1_R, 0);
+  motorWrite(M2_F, M2_R, 0);
+  motorWrite(M3_F, M3_R, 0);
+  motorWrite(M4_F, M4_R, 0);
+}`
+      }
+    };
+
+    // =========================================================================
+    // CRISP INLINE SVG DIAGRAMS
+    // =========================================================================
+    const DIAGRAMS = {
+      'svg-cover-kit': `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="300" fill="#f8fafc"/>
+        <!-- Chassis Plates -->
+        <rect x="24" y="22" width="160" height="104" rx="8" fill="#1e293b"/>
+        <text x="104" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">LabonKit Chassis</text>
+        <rect x="202" y="22" width="104" height="120" rx="8" fill="#1e293b"/>
+        <!-- 4 Wheels -->
+        <g transform="translate(500,20)">
+          <rect x="0" y="0" width="112" height="24" rx="10" fill="#0f172a"/><rect x="0" y="28" width="112" height="24" rx="10" fill="#0f172a"/>
+          <rect x="0" y="56" width="112" height="24" rx="10" fill="#0f172a"/><rect x="0" y="84" width="112" height="24" rx="10" fill="#0f172a"/>
+          <text x="56" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#475569">4× Wheels</text>
+        </g>
+        <!-- 4 Gear Motors -->
+        <g transform="translate(332,26)">
+          <rect x="0" y="0" width="66" height="18" rx="3" fill="#eab308"/><rect x="66" y="2" width="22" height="14" rx="2" fill="#cbd5e1"/>
+          <rect x="0" y="24" width="66" height="18" rx="3" fill="#eab308"/><rect x="66" y="26" width="22" height="14" rx="2" fill="#cbd5e1"/>
+          <rect x="0" y="48" width="66" height="18" rx="3" fill="#eab308"/><rect x="66" y="50" width="22" height="14" rx="2" fill="#cbd5e1"/>
+          <rect x="0" y="72" width="66" height="18" rx="3" fill="#eab308"/><rect x="66" y="74" width="22" height="14" rx="2" fill="#cbd5e1"/>
+          <text x="44" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#475569">4× Gear Motors</text>
+        </g>
+        <!-- Red ESP32 Board -->
+        <rect x="28" y="164" width="128" height="96" rx="8" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <rect x="62" y="188" width="44" height="44" rx="3" fill="#cbd5e1"/>
+        <text x="84" y="214" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">ESP32</text>
+        <text x="92" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#475569">ESP32 Red Board</text>
+        <!-- Blue 9V NSR Battery -->
+        <rect x="184" y="168" width="84" height="90" rx="10" fill="#2563eb"/>
+        <rect x="210" y="200" width="32" height="22" rx="3" fill="#ffffff"/>
+        <text x="226" y="215" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#dc2626">NSR</text>
+        <text x="226" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#475569">9V Battery Pack</text>
+        <!-- HC-SR04 Ultrasonic -->
+        <rect x="300" y="168" width="58" height="90" rx="6" fill="#2563eb"/>
+        <circle cx="329" cy="194" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <circle cx="329" cy="234" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <text x="329" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#475569">HC-SR04</text>
+        <!-- IR Sensors & Servos -->
+        <rect x="388" y="172" width="76" height="34" rx="5" fill="#1d4ed8"/>
+        <text x="426" y="193" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#ffffff">IR / Fire Sensors</text>
+        <rect x="388" y="218" width="76" height="36" rx="5" fill="#7e22ce"/>
+        <text x="426" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#ffffff">2× Servos</text>
+        <!-- Spacers & Screws -->
+        <rect x="498" y="172" width="114" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <circle cx="526" cy="202" r="9" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="554" cy="202" r="9" fill="#e2e8f0" stroke="#94a3b8"/>
+        <circle cx="582" cy="202" r="9" fill="#e2e8f0" stroke="#94a3b8"/>
+        <text x="555" y="238" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#475569">Spacers &amp; Screws</text>
+      </svg>`,
+
+      'svg-toc-rover': `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="200" fill="#f8fafc"/>
+        <rect x="76" y="42" width="168" height="116" rx="12" fill="#1e293b"/>
+        <rect x="48" y="54" width="24" height="38" rx="6" fill="#0f172a"/><rect x="48" y="108" width="24" height="38" rx="6" fill="#0f172a"/>
+        <rect x="248" y="54" width="24" height="38" rx="6" fill="#0f172a"/><rect x="248" y="108" width="24" height="38" rx="6" fill="#0f172a"/>
+        <rect x="100" y="60" width="120" height="80" rx="8" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <rect x="134" y="80" width="44" height="40" rx="4" fill="#cbd5e1"/>
+        <text x="156" y="104" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">ESP32</text>
+        <text x="160" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#475569">Assembled Rambo Rover</text>
+      </svg>`,
+
+      'svg-redboard-pinout': `<svg viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="370" fill="#f8fafc"/>
+        <rect x="176" y="78" width="288" height="214" rx="12" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/>
+        <rect x="234" y="132" width="76" height="86" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+        <text x="272" y="179" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#0f172a">ESP32</text>
+        <circle cx="348" cy="190" r="18" fill="#0f172a" stroke="#475569" stroke-width="2"/><circle cx="348" cy="190" r="5" fill="#cbd5e1"/>
+        <rect x="378" y="152" width="44" height="24" rx="2" fill="#1e293b"/>
+        <rect x="378" y="200" width="44" height="24" rx="2" fill="#1e293b"/>
+        <!-- Top Header -->
+        <rect x="234" y="84" width="144" height="14" rx="2" fill="#0f172a"/>
+        <text x="306" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#0f172a">DIGITAL PIN 1 (TOP)</text>
+        <text x="306" y="52" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#2563eb">5V | GND | TX | RX | GND | SDA | SCL | GND</text>
+        <line x1="306" y1="58" x2="306" y2="82" stroke="#2563eb" stroke-width="2"/>
+        <!-- Bottom Header -->
+        <rect x="234" y="270" width="144" height="14" rx="2" fill="#0f172a"/>
+        <text x="306" y="330" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#0f172a">DIGITAL PIN 2 (BOTTOM)</text>
+        <text x="306" y="348" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#2563eb">3.3V | GND | GPIO5 | GPIO17 | GND | GPIO16 | GPIO4 | GND</text>
+        <line x1="306" y1="286" x2="306" y2="314" stroke="#2563eb" stroke-width="2"/>
+        <!-- Left Sensor & Ultrasonic Headers -->
+        <rect x="184" y="114" width="14" height="92" rx="2" fill="#0f172a"/>
+        <text x="164" y="106" text-anchor="end" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#0f172a">LEFT HEADER</text>
+        <text x="164" y="122" text-anchor="end" font-family="monospace" font-size="9" fill="#334155">GND / 3.3V</text>
+        <text x="164" y="138" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#2563eb">IO1 = GPIO36</text>
+        <text x="164" y="154" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#2563eb">IO2 = GPIO39</text>
+        <text x="164" y="170" text-anchor="end" font-family="monospace" font-size="9" fill="#334155">IO3 = GPIO34</text>
+        <text x="164" y="186" text-anchor="end" font-family="monospace" font-size="9" fill="#334155">IO4 = GPIO35</text>
+        <text x="164" y="202" text-anchor="end" font-family="monospace" font-size="9" fill="#334155">IO5 = GPIO18</text>
+        <rect x="172" y="220" width="12" height="44" rx="2" fill="#1e293b"/>
+        <text x="164" y="230" text-anchor="end" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#0f172a">ULTRASONIC</text>
+        <text x="164" y="244" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#dc2626">5V / TRIG (23)</text>
+        <text x="164" y="258" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#16a34a">ECHO (22) / GND</text>
+        <!-- Right VIN + Motors -->
+        <rect x="436" y="104" width="28" height="22" rx="3" fill="#0f172a"/>
+        <text x="476" y="116" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#0f172a">VIN (5V–12V DC)</text>
+        <rect x="444" y="144" width="20" height="22" rx="2" fill="#f8fafc" stroke="#64748b"/>
+        <text x="476" y="159" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">MOTOR 1 (32/33)</text>
+        <rect x="444" y="174" width="20" height="22" rx="2" fill="#f8fafc" stroke="#64748b"/>
+        <text x="476" y="189" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">MOTOR 2 (25/26)</text>
+        <rect x="444" y="204" width="20" height="22" rx="2" fill="#f8fafc" stroke="#64748b"/>
+        <text x="476" y="219" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">MOTOR 3 (27/14)</text>
+        <rect x="444" y="234" width="20" height="22" rx="2" fill="#f8fafc" stroke="#64748b"/>
+        <text x="476" y="249" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">MOTOR 4 (12/13)</text>
+      </svg>`,
+
+      'svg-step-1': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <g font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">
+          <rect x="16" y="16" width="194" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect x="78" y="28" width="70" height="52" rx="6" fill="#1e293b"/><text x="113" y="100">Rambo Chassis ×1</text>
+          <rect x="223" y="16" width="194" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect x="280" y="28" width="80" height="52" rx="6" fill="#dc2626"/><text x="320" y="100">Red Board ×1</text>
+          <rect x="430" y="16" width="194" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect x="498" y="28" width="58" height="52" rx="8" fill="#2563eb"/><text x="527" y="100">9V Battery Pack ×1</text>
+          <rect x="16" y="126" width="194" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1"/><circle cx="88" cy="164" r="18" fill="#0f172a"/><circle cx="138" cy="164" r="18" fill="#0f172a"/><text x="113" y="210">Wheels ×4</text>
+          <rect x="223" y="126" width="194" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect x="278" y="152" width="44" height="22" rx="3" fill="#eab308"/><rect x="322" y="154" width="32" height="18" rx="2" fill="#cbd5e1"/><text x="320" y="210">N20 Motors ×4</text>
+          <rect x="430" y="126" width="194" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect x="490" y="144" width="14" height="38" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="514" y="144" width="14" height="38" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="554" cy="164" r="10" fill="#64748b"/><text x="527" y="210">Spacers &amp; Screws</text>
+        </g>
+      </svg>`,
+
+      'svg-step-2': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="210" y="34" width="220" height="172" rx="12" fill="#1e293b"/>
+        <text x="320" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#64748b">RAMBO CHASSIS</text>
+        <!-- 4 N20 Motors pointing outward -->
+        <rect x="190" y="60" width="60" height="24" rx="3" fill="#eab308"/><rect x="166" y="68" width="24" height="8" fill="#94a3b8"/>
+        <rect x="190" y="156" width="60" height="24" rx="3" fill="#eab308"/><rect x="166" y="164" width="24" height="8" fill="#94a3b8"/>
+        <rect x="390" y="60" width="60" height="24" rx="3" fill="#eab308"/><rect x="450" y="68" width="24" height="8" fill="#94a3b8"/>
+        <rect x="390" y="156" width="60" height="24" rx="3" fill="#eab308"/><rect x="450" y="164" width="24" height="8" fill="#94a3b8"/>
+        <text x="86" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#2563eb">&larr; Shafts Outward</text>
+        <text x="554" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#2563eb">Shafts Outward &rarr;</text>
+      </svg>`,
+
+      'svg-step-3': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="220" y="34" width="200" height="172" rx="12" fill="#1e293b"/>
+        <rect x="184" y="68" width="36" height="8" fill="#94a3b8"/><rect x="184" y="164" width="36" height="8" fill="#94a3b8"/>
+        <rect x="420" y="68" width="36" height="8" fill="#94a3b8"/><rect x="420" y="164" width="36" height="8" fill="#94a3b8"/>
+        <rect x="108" y="42" width="40" height="60" rx="8" fill="#0f172a"/><rect x="108" y="138" width="40" height="60" rx="8" fill="#0f172a"/>
+        <rect x="492" y="42" width="40" height="60" rx="8" fill="#0f172a"/><rect x="492" y="138" width="40" height="60" rx="8" fill="#0f172a"/>
+        <text x="166" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="900" fill="#2563eb">&rarr;</text>
+        <text x="474" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="900" fill="#2563eb">&larr;</text>
+        <text x="320" y="226" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#475569">Press all 4 wheels gently onto shafts &amp; spin by hand to verify</text>
+      </svg>`,
+
+      'svg-step-4': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="120" y="176" width="400" height="22" rx="5" fill="#1e293b"/>
+        <rect x="176" y="122" width="16" height="54" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="448" y="122" width="16" height="54" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="156" y="98" width="328" height="24" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <rect x="142" y="100" width="22" height="16" rx="2" fill="#94a3b8" stroke="#334155"/>
+        <text x="90" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#2563eb">USB Outward &darr;</text>
+        <text x="320" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#475569">White Nylon Spacers</text>
+        <text x="320" y="222" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#475569">Align Red Board over spacers and tighten corner screws</text>
+      </svg>`,
+
+      'svg-step-5': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="140" y="34" width="220" height="172" rx="12" fill="#1e293b"/>
+        <rect x="168" y="54" width="164" height="132" rx="8" fill="#dc2626"/>
+        <rect x="308" y="64" width="22" height="16" rx="2" fill="#0f172a"/>
+        <text x="302" y="76" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#ffffff">VIN</text>
+        <rect x="314" y="92" width="16" height="16" rx="2" fill="#f8fafc"/><text x="308" y="104" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#ffffff">M1</text>
+        <rect x="314" y="114" width="16" height="16" rx="2" fill="#f8fafc"/><text x="308" y="126" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#ffffff">M2</text>
+        <rect x="314" y="136" width="16" height="16" rx="2" fill="#f8fafc"/><text x="308" y="148" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#ffffff">M3</text>
+        <rect x="314" y="158" width="16" height="16" rx="2" fill="#f8fafc"/><text x="308" y="170" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#ffffff">M4</text>
+        <rect x="466" y="48" width="104" height="100" rx="10" fill="#2563eb"/>
+        <text x="518" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#ffffff">9V NSR</text>
+        <path d="M 466 84 C 420 84, 420 72, 330 72" fill="none" stroke="#0f172a" stroke-width="4"/>
+        <rect x="436" y="168" width="170" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="521" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#b45309">PLUG BATTERY LAST!</text>
+      </svg>`,
+
+      'svg-p1-app': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="70" y="20" width="500" height="200" rx="18" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+        <text x="320" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#60a5fa">ARDUINO CAR APP — BLUETOOTH CONTROLLER</text>
+        <!-- D-Pad -->
+        <rect x="164" y="68" width="38" height="34" rx="6" fill="#1e293b" stroke="#60a5fa"/><text x="183" y="90" text-anchor="middle" font-size="11" fill="#fff">▲</text>
+        <rect x="164" y="144" width="38" height="34" rx="6" fill="#1e293b" stroke="#60a5fa"/><text x="183" y="166" text-anchor="middle" font-size="11" fill="#fff">▼</text>
+        <rect x="120" y="106" width="38" height="34" rx="6" fill="#1e293b" stroke="#60a5fa"/><text x="139" y="128" text-anchor="middle" font-size="11" fill="#fff">◀</text>
+        <rect x="208" y="106" width="38" height="34" rx="6" fill="#1e293b" stroke="#60a5fa"/><text x="227" y="128" text-anchor="middle" font-size="11" fill="#fff">▶</text>
+        <text x="183" y="200" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8">F / B / L / R</text>
+        <!-- Sliders -->
+        <line x1="274" y1="120" x2="410" y2="120" stroke="#475569" stroke-width="5" stroke-linecap="round"/><circle cx="340" cy="120" r="7" fill="#facc15"/>
+        <line x1="274" y1="156" x2="410" y2="156" stroke="#475569" stroke-width="5" stroke-linecap="round"/><circle cx="370" cy="156" r="7" fill="#facc15"/>
+        <text x="342" y="186" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8">Servo / Speed Sliders</text>
+        <!-- X / Y -->
+        <circle cx="468" cy="126" r="20" fill="#1e293b" stroke="#22c55e" stroke-width="2"/><text x="468" y="131" text-anchor="middle" font-weight="800" fill="#22c55e">X</text>
+        <circle cx="520" cy="126" r="20" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/><text x="520" y="131" text-anchor="middle" font-weight="800" fill="#3b82f6">Y</text>
+      </svg>`,
+
+      'svg-p2-circuit': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="44" y="34" width="110" height="172" rx="10" fill="#2563eb"/>
+        <circle cx="99" cy="78" r="28" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/><circle cx="99" cy="162" r="28" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+        <text x="99" y="124" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">HC-SR04</text>
+        <rect x="386" y="30" width="210" height="180" rx="12" fill="#dc2626"/>
+        <rect x="454" y="76" width="72" height="72" rx="4" fill="#cbd5e1"/><text x="490" y="116" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">ESP32</text>
+        <line x1="154" y1="84" x2="386" y2="84" stroke="#ef4444" stroke-width="4"/><text x="270" y="78" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b91c1c">VCC (Red) &rarr; 5V</text>
+        <line x1="154" y1="110" x2="386" y2="110" stroke="#2563eb" stroke-width="4"/><text x="270" y="104" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">TRIG (Blue) &rarr; GPIO 23</text>
+        <line x1="154" y1="136" x2="386" y2="136" stroke="#16a34a" stroke-width="4"/><text x="270" y="130" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#15803d">ECHO (Green) &rarr; GPIO 22</text>
+        <line x1="154" y1="162" x2="386" y2="162" stroke="#0f172a" stroke-width="4"/><text x="270" y="178" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">GND (Black) &rarr; GND</text>
+      </svg>`,
+
+      'svg-p3-circuit': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="40" y="28" width="126" height="74" rx="8" fill="#2563eb"/><text x="103" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#ffffff">RIGHT FIRE SENSOR</text>
+        <rect x="40" y="136" width="126" height="74" rx="8" fill="#2563eb"/><text x="103" y="177" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#ffffff">LEFT FIRE SENSOR</text>
+        <rect x="386" y="30" width="210" height="180" rx="12" fill="#dc2626"/>
+        <rect x="454" y="76" width="72" height="72" rx="4" fill="#cbd5e1"/><text x="490" y="116" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">ESP32</text>
+        <line x1="166" y1="48" x2="386" y2="68" stroke="#ef4444" stroke-width="3"/><text x="276" y="50" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b91c1c">VCC &rarr; 5V / 3.3V</text>
+        <line x1="166" y1="68" x2="386" y2="104" stroke="#eab308" stroke-width="3.5"/><text x="276" y="84" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#a16207">Right OUT &rarr; IO1</text>
+        <line x1="166" y1="168" x2="386" y2="138" stroke="#16a34a" stroke-width="3.5"/><text x="276" y="150" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#15803d">Left OUT &rarr; IO2</text>
+        <line x1="166" y1="194" x2="386" y2="178" stroke="#0f172a" stroke-width="3"/><text x="276" y="202" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">GND &rarr; GND</text>
+      </svg>`,
+
+      'svg-p4-circuit': `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="240" fill="#f8fafc"/>
+        <rect x="40" y="28" width="126" height="74" rx="8" fill="#1d4ed8"/><text x="103" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#ffffff">LEFT IR SENSOR</text>
+        <rect x="40" y="136" width="126" height="74" rx="8" fill="#1d4ed8"/><text x="103" y="177" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#ffffff">RIGHT IR SENSOR</text>
+        <rect x="386" y="30" width="210" height="180" rx="12" fill="#dc2626"/>
+        <rect x="454" y="76" width="72" height="72" rx="4" fill="#cbd5e1"/><text x="490" y="116" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">ESP32</text>
+        <line x1="166" y1="48" x2="386" y2="68" stroke="#ef4444" stroke-width="3"/><text x="276" y="50" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b91c1c">VCC &rarr; 5V / 3.3V</text>
+        <line x1="166" y1="68" x2="386" y2="104" stroke="#16a34a" stroke-width="3.5"/><text x="276" y="84" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#15803d">Left OUT &rarr; IO1 (GPIO 36)</text>
+        <line x1="166" y1="168" x2="386" y2="138" stroke="#eab308" stroke-width="3.5"/><text x="276" y="150" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#a16207">Right OUT &rarr; IO2 (GPIO 39)</text>
+        <line x1="166" y1="194" x2="386" y2="178" stroke="#0f172a" stroke-width="3"/><text x="276" y="202" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">GND &rarr; GND</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // UTILITIES: TOAST, CLIPBOARD, DOWNLOAD, SYNTAX HIGHLIGHTER
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    function copyText(text, btnEl) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied!');
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = 'Copied!';
+          setTimeout(() => { btnEl.textContent = orig; }, 1400);
+        }
+      } catch (_) {
+        showToast('Copy failed — please select manually.');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function downloadIno(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function highlightCpp(code) {
+      const esc = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const re = /(\/\/[^\n]*)|(#\s*(?:include|define)[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(const|void|if|else|for|while|switch|case|break|continue|return)\b|\b(int|long|char|String|Servo|BluetoothSerial|OUTPUT|INPUT|HIGH|LOW|LED_BUILTIN)\b|\b(\d+)\b/g;
+      return esc.replace(re, (m, c, p, s, k, t, n) => {
+        if (c) return `<span class="tok-comment">${c}</span>`;
+        if (p) return `<span class="tok-preproc">${p}</span>`;
+        if (s) return `<span class="tok-string">${s}</span>`;
+        if (k) return `<span class="tok-keyword">${k}</span>`;
+        if (t) return `<span class="tok-type">${t}</span>`;
+        if (n) return `<span class="tok-number">${n}</span>`;
+        return m;
+      });
+    }
+
+    function mountCodeBlock(targetId, key) {
+      const item = CODE_LIBRARY[key];
+      const host = document.getElementById(targetId);
+      if (!host || !item) return;
+      host.innerHTML = `
+        <div class="bg-[#0f172a] rounded-xl border border-slate-800 overflow-hidden shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs font-semibold text-slate-300">${item.filename}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="copy-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Copy Code</button>
+              <button type="button" class="dl-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">Download .ino</button>
+            </div>
+          </div>
+          <pre class="p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-slate-100"><code>${highlightCpp(item.code)}</code></pre>
+        </div>
+      `;
+      host.querySelector('.copy-btn').addEventListener('click', (e) => copyText(item.code, e.currentTarget));
+      host.querySelector('.dl-btn').addEventListener('click', () => downloadIno(item.filename, item.code));
+    }
+
+    // =========================================================================
+    // PDF.JS DUAL MODE (AUTO-DETECT ./manual.pdf + LOCAL PDF PREVIEW)
+    // =========================================================================
+    let loadedPdfDoc = null;
+    let pdfScale = 1.25;
+
+    function setViewMode(mode) {
+      const pdfCont = document.getElementById('pdf-view-container');
+      const htmlCont = document.getElementById('html-manual-container');
+      const nav = document.getElementById('quick-jump-nav');
+      const btnPdf = document.getElementById('btn-mode-pdf');
+      const btnHtml = document.getElementById('btn-mode-html');
+
+      if (mode === 'pdf') {
+        pdfCont.classList.remove('hidden');
+        htmlCont.classList.add('hidden');
+        nav.classList.add('hidden');
+        btnPdf.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm';
+        btnHtml.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      } else {
+        pdfCont.classList.add('hidden');
+        htmlCont.classList.remove('hidden');
+        nav.classList.remove('hidden');
+        btnHtml.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-sm';
+        btnPdf.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    async function renderPdfPages() {
+      if (!loadedPdfDoc) return;
+      const host = document.getElementById('pdf-pages-host');
+      const status = document.getElementById('pdf-status-text');
+      document.getElementById('pdf-zoom-label').textContent = `${Math.round((pdfScale / 1.25) * 100)}%`;
+      host.innerHTML = '';
+      status.textContent = `Rendering ${loadedPdfDoc.numPages} pages...`;
+
+      for (let p = 1; p <= loadedPdfDoc.numPages; p++) {
+        const page = await loadedPdfDoc.getPage(p);
+        const viewport = page.getViewport({ scale: pdfScale });
+        const wrap = document.createElement('div');
+        wrap.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+        wrap.innerHTML = `<div class="px-4 py-2 bg-slate-50 border-b border-slate-200 text-xs font-mono font-semibold text-slate-500">Page ${p} of ${loadedPdfDoc.numPages}</div>`;
+        const canvasWrap = document.createElement('div');
+        canvasWrap.className = 'overflow-x-auto flex justify-center p-2 bg-slate-100';
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        canvas.className = 'max-w-full h-auto bg-white shadow-sm';
+        canvasWrap.appendChild(canvas);
+        wrap.appendChild(canvasWrap);
+        host.appendChild(wrap);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      }
+      status.textContent = `Showing all ${loadedPdfDoc.numPages} original PDF pages`;
+    }
+
+    async function loadPdfSource(src) {
+      if (typeof pdfjsLib === 'undefined') {
+        showToast('PDF.js is still loading — please try again.');
+        return;
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      try {
+        loadedPdfDoc = await pdfjsLib.getDocument(src).promise;
+        const toggleWrap = document.getElementById('mode-toggle-wrap');
+        toggleWrap.classList.remove('hidden');
+        toggleWrap.classList.add('inline-flex');
+        setViewMode('pdf');
+        await renderPdfPages();
+      } catch (_) {
+        showToast('Could not open PDF file.');
+      }
+    }
+
+    async function checkHostedPdf() {
+      if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+      try {
+        const res = await fetch('./manual.pdf', { method: 'HEAD' });
+        if (res.ok) {
+          await loadPdfSource('./manual.pdf');
+        }
+      } catch (_) {
+        // Silently stay in 37-page HTML Manual view
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Mount all SVG diagrams + bind lightbox zoom
+      Object.entries(DIAGRAMS).forEach(([id, svg]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = svg;
+        el.addEventListener('click', () => {
+          document.getElementById('lightbox-title').textContent = el.dataset.zoomTitle || 'Diagram Preview';
+          document.getElementById('lightbox-body').innerHTML = `<div class="w-full max-w-3xl bg-white rounded-xl overflow-hidden shadow">${svg}</div>`;
+          const modal = document.getElementById('lightbox-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      // Mount all 5 code blocks
+      mountCodeBlock('code-block-blink', 'blink');
+      mountCodeBlock('code-block-p1', 'p1');
+      mountCodeBlock('code-block-p2', 'p2');
+      mountCodeBlock('code-block-p3', 'p3');
+      mountCodeBlock('code-block-p4', 'p4');
+
+      // Populate Page 37 Table & Copy Codes Drawer
+      const p37Body = document.getElementById('page-37-table-body');
+      const drawerList = document.getElementById('codes-drawer-list');
+      ['p1', 'p2', 'p3', 'p4'].forEach((key) => {
+        const item = CODE_LIBRARY[key];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-mono font-bold text-slate-500">${item.num}</td>
+          <td class="py-3.5 px-4 font-extrabold text-slate-900">${item.title}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+            <a href="${item.anchor}" class="inline-block px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">CLICK</a>
+            <button type="button" class="p37-copy px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Copy</button>
+            <button type="button" class="p37-dl px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">.ino</button>
+          </td>
+        `;
+        tr.querySelector('.p37-copy').addEventListener('click', (e) => copyText(item.code, e.currentTarget));
+        tr.querySelector('.p37-dl').addEventListener('click', () => downloadIno(item.filename, item.code));
+        p37Body.appendChild(tr);
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-blue-600">Project ${item.num}</div>
+            <div class="text-sm font-extrabold text-slate-900">${item.title}</div>
+            <div class="text-[11px] font-mono text-slate-500">${item.filename}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="dr-copy px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Copy Code</button>
+            <button type="button" class="dr-dl px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Download .ino</button>
+          </div>
+        `;
+        card.querySelector('.dr-copy').addEventListener('click', (e) => copyText(item.code, e.currentTarget));
+        card.querySelector('.dr-dl').addEventListener('click', () => downloadIno(item.filename, item.code));
+        drawerList.appendChild(card);
+      });
+
+      // Copy ESP32 Board URL on Page 7
+      document.getElementById('copy-esp32-url-btn').addEventListener('click', (e) => {
+        copyText(document.getElementById('esp32-url-code').textContent.trim(), e.currentTarget);
+      });
+
+      // Copy Codes Drawer controls
+      const drawer = document.getElementById('codes-drawer');
+      document.getElementById('open-codes-drawer-btn').addEventListener('click', () => {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      });
+      document.getElementById('close-codes-drawer-btn').addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      });
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) { drawer.classList.add('hidden'); drawer.classList.remove('flex'); }
+      });
+
+      // Lightbox close
+      const lb = document.getElementById('lightbox-modal');
+      document.getElementById('lightbox-close-btn').addEventListener('click', () => {
+        lb.classList.add('hidden'); lb.classList.remove('flex');
+      });
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) { lb.classList.add('hidden'); lb.classList.remove('flex'); }
+      });
+
+      // Dual Mode & Local PDF buttons
+      document.getElementById('btn-mode-pdf').addEventListener('click', () => setViewMode('pdf'));
+      document.getElementById('btn-mode-html').addEventListener('click', () => setViewMode('html'));
+      document.getElementById('open-local-pdf-btn').addEventListener('click', () => {
+        document.getElementById('local-pdf-input').click();
+      });
+      document.getElementById('local-pdf-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => loadPdfSource({ data: new Uint8Array(ev.target.result) });
+        reader.readAsArrayBuffer(file);
+        e.target.value = '';
+      });
+      document.getElementById('pdf-zoom-in').addEventListener('click', () => {
+        if (pdfScale < 2.25) { pdfScale += 0.25; renderPdfPages(); }
+      });
+      document.getElementById('pdf-zoom-out').addEventListener('click', () => {
+        if (pdfScale > 0.75) { pdfScale -= 0.25; renderPdfPages(); }
+      });
+
+      // Floating Back to Top
+      const btt = document.getElementById('back-to-top-btn');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) { btt.classList.remove('hidden'); btt.classList.add('flex'); }
+        else { btt.classList.add('hidden'); btt.classList.remove('flex'); }
+      });
+      btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Silently check for ./manual.pdf when hosted
+      setTimeout(checkHostedPdf, 300);
+    });
+  </script>
+</body>
+</html>
